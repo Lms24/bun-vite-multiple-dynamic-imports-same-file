@@ -28,7 +28,11 @@ async function loadConfig() {
 export default defineConfig({
   plugins: [
     // adding this plugin more than once will cause the error:
-    await minimalLoadConfigPlugin(),
     minimalLoadConfigPlugin(),
+    minimalLoadConfigPlugin(),
+
+    // awaiting one of the plugin functions causes the error to disappear:
+    // await minimalLoadConfigPlugin(),
+    // minimalLoadConfigPlugin(),
   ],
 });
